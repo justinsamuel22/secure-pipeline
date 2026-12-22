@@ -1,0 +1,10 @@
+name: Hello pipeline
+on: push
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
+      - name: Say hello
+        run: echo "Pipeline is working!"
