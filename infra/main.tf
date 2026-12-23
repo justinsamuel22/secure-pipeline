@@ -5,7 +5,7 @@ resource "azurerm_storage_account" "lab" {
   account_tier = "Standard"
   account_replication_type = "GRS"
   allow_nested_items_to_be_public = false
-  min_tls_version = "TLS1_0"
+  min_tls_version = "TLS1_2"
   public_network_access_enabled = false
   shared_access_key_enabled = false
   #checkov:skip=CKV2_AZURE_33:No VNET present, public access already off
