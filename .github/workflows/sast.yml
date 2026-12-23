@@ -1,0 +1,17 @@
+name: static-analysis
+permissions:
+  contents: read
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  sast:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Run Semgrep static analysis
+        run: semgrep scan --config auto --error
